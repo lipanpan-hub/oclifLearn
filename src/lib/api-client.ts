@@ -228,9 +228,9 @@ export class ApiClient {
    */
   private parseHeaders(headers: Headers): Record<string, string> {
     const result: Record<string, string> = {}
-    headers.forEach((value, key) => {
+    for (const [key, value] of headers.entries()) {
       result[key] = value
-    })
+    }
     return result
   }
 
@@ -245,7 +245,9 @@ export class ApiClient {
    * 延迟函数
    */
   private delay(ms: number): Promise<void> {
-    return new Promise((resolve) => setTimeout(resolve, ms))
+    return new Promise((resolve) => {
+      setTimeout(resolve, ms)
+    })
   }
 }
 // #endregion

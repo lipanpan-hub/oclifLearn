@@ -14,6 +14,10 @@ import {confirm, input} from '@inquirer/prompts'
 export default class PromptsExample extends Command {
   static description = '演示 oclif 中各种用户交互提示的用法'
 
+  // #region 命令别名
+  static aliases = ['ask']
+  // #endregion
+
   static examples = [
     '<%= config.bin %> <%= command.id %>',
     '<%= config.bin %> <%= command.id %> --skipPrompts',
@@ -80,13 +84,19 @@ export default class PromptsExample extends Command {
     this.log('正在处理: 初始化')
 
     // 模拟耗时操作
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await new Promise((resolve) => {
+      setTimeout(resolve, 1000)
+    })
     this.log('正在处理: 处理中...')
 
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await new Promise((resolve) => {
+      setTimeout(resolve, 1000)
+    })
     this.log('正在处理: 即将完成...')
 
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await new Promise((resolve) => {
+      setTimeout(resolve, 1000)
+    })
     this.log('完成!\n')
     // #endregion
 
@@ -118,7 +128,9 @@ export default class PromptsExample extends Command {
     // #region 等待提示
     // 显示等待动画
     this.log('正在连接服务器...')
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    await new Promise((resolve) => {
+      setTimeout(resolve, 2000)
+    })
     this.log('连接成功!\n')
     // #endregion
 

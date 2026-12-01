@@ -15,6 +15,10 @@ const WEBDEMO_DIR = resolve(__dirname, '../webdemo').replace(/dist[/\\]webdemo/,
 export default class Runweb extends Command {
   static override description = '启动 webdemo 目录下的前端项目 (支持 React / Vue)'
 
+  // #region 命令别名
+  static override aliases = ['web']
+  // #endregion
+
   static override args = {
     project: Args.string({
       description: '要运行的项目名称 (webdemo 目录下的子文件夹名)，不提供则交互式选择',
@@ -40,7 +44,7 @@ export default class Runweb extends Command {
     const fuse = new Fuse(projects, { threshold: 0.4 })
     return search<string>({
       message: '请选择要运行的项目 (可输入关键字模糊搜索)',
-      source: (term) => {
+      source(term) {
         if (!term) return projects.map((name) => ({ name, value: name }))
         return fuse.search(term).map(({ item }) => ({ name: item, value: item }))
       },
@@ -50,7 +54,7 @@ export default class Runweb extends Command {
   async run() {
     const { args } = await this.parse(Runweb)
 
-    let project = args.project
+    let {project} = args
     if (!project) {
       const projects = this.scanProjects()
       if (projects.length === 0) {

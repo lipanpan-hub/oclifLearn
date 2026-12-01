@@ -185,7 +185,9 @@ export default class BaseCommandExample extends BaseCommand {
 
     // 模拟一些操作
     this.info('正在处理数据...')
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await new Promise((resolve) => {
+      setTimeout(resolve, 1000)
+    })
 
     this.success('数据处理完成')
 

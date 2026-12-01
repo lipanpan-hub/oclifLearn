@@ -17,6 +17,10 @@ import {Args, Command, Flags} from '@oclif/core'
 export default class ArgsExample extends Command {
   static description = '演示 oclif 中各种类型的 args 用法'
 
+  // #region 命令别名
+  static aliases = ['args']
+  // #endregion
+
   static examples = [
     '<%= config.bin %> <%= command.id %> create user 张三',
     '<%= config.bin %> <%= command.id %> delete post 123 --force',
@@ -55,7 +59,7 @@ export default class ArgsExample extends Command {
     data: Args.custom<Record<string, unknown>>({
       description: '额外数据（JSON 格式）',
       required: false,
-      parse: async (input) => {
+      async parse(input) {
         try {
           // 尝试解析为 JSON
           return JSON.parse(input)

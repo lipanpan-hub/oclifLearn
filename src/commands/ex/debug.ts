@@ -26,6 +26,10 @@ import {Args, Command, Flags} from '@oclif/core'
 export default class DebugExample extends Command {
   static description = '演示如何调试 oclif 命令'
 
+  // #region 命令别名
+  static aliases = ['dbg']
+  // #endregion
+
   static examples = [
     {
       description: '基础调试示例',
@@ -234,14 +238,17 @@ export default class DebugExample extends Command {
 
   // #region 辅助方法
   private async simulateAsyncOperation(ms: number): Promise<void> {
-    return new Promise((resolve) => setTimeout(resolve, ms))
+    return new Promise((resolve) => {
+      setTimeout(resolve, ms)
+    })
   }
 
-  private simulateSyncOperation(iterations: number): void {
+  private simulateSyncOperation(iterations: number): number {
     let sum = 0
     for (let i = 0; i < iterations; i++) {
       sum += i
     }
+    return sum
   }
 
   private async operationThatMightFail(): Promise<void> {

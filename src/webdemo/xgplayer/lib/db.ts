@@ -14,7 +14,7 @@ function openDB(): Promise<IDBDatabase> {
       }
     }
     req.onsuccess = () => resolve(req.result)
-    req.onerror = () => reject(req.error)
+    req.addEventListener('error', () => reject(req.error))
   })
 }
 
@@ -25,7 +25,7 @@ export async function dbGetAll<T>(storeName: string): Promise<T[]> {
     const store = tx.objectStore(storeName)
     const req = store.getAll()
     req.onsuccess = () => resolve(req.result)
-    req.onerror = () => reject(req.error)
+    req.addEventListener('error', () => reject(req.error))
   })
 }
 
@@ -35,8 +35,8 @@ export async function dbPut<T>(storeName: string, item: T): Promise<void> {
     const tx = db.transaction(storeName, 'readwrite')
     const store = tx.objectStore(storeName)
     store.put(item)
-    tx.oncomplete = () => resolve()
-    tx.onerror = () => reject(tx.error)
+    tx.addEventListener('complete', () => resolve())
+    tx.addEventListener('error', () => reject(tx.error))
   })
 }
 
@@ -46,7 +46,7 @@ export async function dbDelete(storeName: string, id: string): Promise<void> {
     const tx = db.transaction(storeName, 'readwrite')
     const store = tx.objectStore(storeName)
     store.delete(id)
-    tx.oncomplete = () => resolve()
-    tx.onerror = () => reject(tx.error)
+    tx.addEventListener('complete', () => resolve())
+    tx.addEventListener('error', () => reject(tx.error))
   })
 }

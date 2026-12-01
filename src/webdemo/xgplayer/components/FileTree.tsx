@@ -54,8 +54,7 @@ export default function FileTree({
     const fileList = e.target.files
     if (!fileList) return
     const newFiles: MediaFile[] = []
-    for (let i = 0; i < fileList.length; i++) {
-      const file = fileList[i]
+    for (const file of fileList) {
       const type = getFileType(file.name)
       if (!type) continue
       const mediaFile: MediaFile = { id: genId(), name: file.name, type, groupId, blob: file }

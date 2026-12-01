@@ -1,6 +1,10 @@
 import {Command} from '@oclif/core'
 
 export default class World extends Command {
+  // #region 命令别名
+  static aliases = ['hw', 'world']
+  // #endregion
+
   static args = {}
   static description = 'Say hello world'
   static examples = [

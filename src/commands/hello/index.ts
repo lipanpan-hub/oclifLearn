@@ -1,6 +1,10 @@
 import {Args, Command, Flags} from '@oclif/core'
 
 export default class Hello extends Command {
+  // #region 命令别名
+  static aliases = ['hi']
+  // #endregion
+
   static args = {
     person: Args.string({description: 'Person to say hello to', required: true}),
   }

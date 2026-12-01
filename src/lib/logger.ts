@@ -125,10 +125,7 @@ export class Logger {
     }
 
     // 添加日志级别
-    parts.push(`[${LOG_LEVEL_NAMES[level]}]`)
-
-    // 添加消息
-    parts.push(message)
+    parts.push(`[${LOG_LEVEL_NAMES[level]}]`, message)
 
     // 添加额外参数
     if (args.length > 0) {

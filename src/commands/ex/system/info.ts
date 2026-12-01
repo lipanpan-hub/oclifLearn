@@ -12,6 +12,10 @@ import * as os from 'node:os'
  */
 export default class SystemInfo extends Command {
   static description = '显示系统基本信息'
+
+  // #region 命令别名
+  static aliases = ['sysinfo']
+  // #endregion
   static examples = [
     '<%= config.bin %> <%= command.id %>',
     '<%= config.bin %> <%= command.id %> --json',
@@ -69,8 +73,8 @@ export default class SystemInfo extends Command {
 
   private formatUptime(seconds: number): string {
     const days = Math.floor(seconds / 86_400)
-    const hours = Math.floor((seconds % 86_400) / 3_600)
-    const minutes = Math.floor((seconds % 3_600) / 60)
+    const hours = Math.floor((seconds % 86_400) / 3600)
+    const minutes = Math.floor((seconds % 3600) / 60)
 
     const parts: string[] = []
     if (days > 0) parts.push(`${days}天`)

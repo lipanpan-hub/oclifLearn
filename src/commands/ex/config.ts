@@ -21,6 +21,10 @@ import {ConfigManager} from '../../lib/config-manager.js'
 export default class ConfigExample extends Command {
   static description = '演示配置管理功能'
 
+  // #region 命令别名
+  static aliases = ['cfg']
+  // #endregion
+
   static examples = [
     '<%= config.bin %> <%= command.id %> --show',
     '<%= config.bin %> <%= command.id %> --set user.name="张三"',

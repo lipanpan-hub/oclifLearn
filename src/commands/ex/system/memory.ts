@@ -13,6 +13,10 @@ import * as os from 'node:os'
  */
 export default class SystemMemory extends Command {
   static description = '显示内存信息'
+
+  // #region 命令别名
+  static aliases = ['sysmem']
+  // #endregion
   static examples = [
     '<%= config.bin %> <%= command.id %>',
     '<%= config.bin %> <%= command.id %> --json',

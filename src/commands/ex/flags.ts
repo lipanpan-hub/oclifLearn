@@ -12,6 +12,10 @@ import {Command, Flags} from '@oclif/core'
 export default class FlagsExample extends Command {
   static description = '演示 oclif 中各种类型的 flags 用法'
 
+  // #region 命令别名
+  static aliases = ['flags']
+  // #endregion
+
   static examples = [
     '<%= config.bin %> <%= command.id %> --name="张三" --age=25',
     '<%= config.bin %> <%= command.id %> -n "李四" -a 30 --verbose',
@@ -104,7 +108,7 @@ export default class FlagsExample extends Command {
     email: Flags.custom<string>({
       char: 'e',
       description: '电子邮件地址',
-      parse: async (input) => {
+      async parse(input) {
         // 自定义验证逻辑
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
         if (!emailRegex.test(input)) {

@@ -23,8 +23,8 @@ const AudioPlayer = forwardRef<AudioPlayerHandle, AudioPlayerProps>(
     const [rate, setRate] = useState(1)
 
     useImperativeHandle(ref, () => ({
-      seek: (t: number) => { if (audioRef.current) audioRef.current.currentTime = t },
-      play: () => { audioRef.current?.play() },
+      seek(t: number) { if (audioRef.current) audioRef.current.currentTime = t },
+      play() { audioRef.current?.play() },
     }))
 
     // #region rAF 高频上报播放进度, 保证逐词高亮流畅

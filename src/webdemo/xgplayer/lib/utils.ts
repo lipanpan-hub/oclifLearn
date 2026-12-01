@@ -3,7 +3,7 @@ import type { SubtitleCue, SubtitleWord, MediaFile } from './types'
 // #region VTT 解析
 export function parseVTT(content: string): SubtitleCue[] {
   const cues: SubtitleCue[] = []
-  const blocks = content.replace(/\r\n/g, '\n').split('\n\n')
+  const blocks = content.replaceAll('\r\n', '\n').split('\n\n')
 
   for (const block of blocks) {
     const lines = block.trim().split('\n')
@@ -33,7 +33,7 @@ function extractSpeaker(text: string): { speaker?: string; body: string } {
   // 标准 WebVTT 发言人标签 <v 发言人>...</v>
   const tagMatch = text.match(/<v(?:\.\S+)?\s+([^>]+)>/i)
   if (tagMatch) {
-    const body = text.replace(/<v(?:\.\S+)?\s+[^>]+>/i, '').replace(/<\/v>/gi, '')
+    const body = text.replace(/<v(?:\.\S+)?\s+[^>]+>/i, '').replaceAll(/<\/v>/gi, '')
     return { speaker: tagMatch[1].trim(), body }
   }
   // 飞书妙记常见格式: "发言人 1  00:11" 单独成行后接文本, 或 "发言人：文本"
@@ -50,8 +50,8 @@ function parseWords(body: string, start: number, end: number): SubtitleWord[] {
     return parseTimestampedWords(body, start, end)
   }
   // 降级: 无词级时间戳时按 token 时长均分, 模拟逐词高亮
-  const clean = body.replace(/<[^>]+>/g, '').trim()
-  const tokens = clean.match(/[\u4e00-\u9fa5]|[a-zA-Z0-9']+|\s+|[^\s]/g) || []
+  const clean = body.replaceAll(/<[^>]+>/g, '').trim()
+  const tokens = clean.match(/[\u4E00-\u9FA5]|[a-zA-Z0-9']+|\s+|[^\s]/g) || []
   if (tokens.length === 0) return []
   // 仅按非空白 token 数量分配时间, 空白继承前一个时间
   const visibleCount = tokens.filter((t) => t.trim()).length || 1
@@ -70,7 +70,7 @@ function parseWords(body: string, start: number, end: number): SubtitleWord[] {
 }
 
 function parseTimestampedWords(body: string, start: number, end: number): SubtitleWord[] {
-  const clean = body.replace(/<\/?v[^>]*>/gi, '')
+  const clean = body.replaceAll(/<\/?v[^>]*>/gi, '')
   const segs = clean.split(/<(\d{2}:\d{2}:\d{2}\.\d{3})>/)
   const words: SubtitleWord[] = []
   let prevTime = start
@@ -88,7 +88,8 @@ function parseTimestampedWords(body: string, start: number, end: number): Subtit
 function parseTimestamp(ts: string): number {
   const [h, m, rest] = ts.split(':')
   const [s, ms] = rest.split('.')
-  return +h * 3600 + +m * 60 + +s + +ms / 1000
+  // 括号显式标明运算顺序：时分秒分别换算后相加，毫秒除以 1000
+  return (Number(h) * 3600) + (Number(m) * 60) + Number(s) + (Number(ms) / 1000)
 }
 // #endregion
 
@@ -116,7 +117,7 @@ const SPEAKER_COLORS = ['#1890ff', '#52c41a', '#fa8c16', '#eb2f96', '#722ed1', '
 
 export function speakerColor(speaker: string): string {
   let h = 0
-  for (const ch of speaker) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  for (const ch of speaker) h = ((h * 31) + (ch.codePointAt(0) ?? 0)) >>> 0
   return SPEAKER_COLORS[h % SPEAKER_COLORS.length]
 }
 // #endregion

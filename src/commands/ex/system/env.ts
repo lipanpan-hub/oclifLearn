@@ -12,6 +12,10 @@ import {Command, Flags} from '@oclif/core'
  */
 export default class SystemEnv extends Command {
   static description = '显示环境变量'
+
+  // #region 命令别名
+  static aliases = ['sysenv']
+  // #endregion
   static examples = [
     '<%= config.bin %> <%= command.id %>',
     '<%= config.bin %> <%= command.id %> --filter PATH',

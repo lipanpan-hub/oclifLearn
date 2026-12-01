@@ -97,7 +97,7 @@ export default class AdvancedExample extends Command {
       char: 'H',
       description: 'HTTP 请求头（格式: key:value）',
       multiple: true,
-      parse: async (input) => {
+      async parse(input) {
         const [key, value] = input.split(':')
         if (!key || !value) {
           throw new Error('无效的头部格式，请使用: key:value')

@@ -15,6 +15,10 @@ import {CLIError} from '@oclif/core/errors'
 export default class ErrorsExample extends Command {
   static description = '演示 oclif 中各种错误处理方式'
 
+  // #region 命令别名
+  static aliases = ['err']
+  // #endregion
+
   static examples = [
     '<%= config.bin %> <%= command.id %> --type=cli',
     '<%= config.bin %> <%= command.id %> --type=validation',

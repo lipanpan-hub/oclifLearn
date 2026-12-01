@@ -32,11 +32,11 @@ describe('hooks', () => {
       // 创建完整的 mock 上下文，包含 Context 类型要求的所有属性和方法
       const mockContext = {
         config: mockOptions.config,
-        debug: () => {},
-        error: () => {},
-        exit: () => {},
-        log: () => {},
-        warn: () => {},
+        debug() {},
+        error() {},
+        exit() {},
+        log() {},
+        warn() {},
       }
       
       // 调用 hook 不应该抛出错误
@@ -72,11 +72,11 @@ describe('hooks', () => {
       // 创建完整的 mock 上下文
       const mockContext = {
         config: mockOptions.config,
-        debug: () => {},
-        error: () => {},
-        exit: () => {},
-        log: () => {},
-        warn: () => {},
+        debug() {},
+        error() {},
+        exit() {},
+        log() {},
+        warn() {},
       }
       
       // 使用 as any 绕过类型检查
@@ -111,11 +111,11 @@ describe('hooks', () => {
       // 创建完整的 mock 上下文
       const mockContext = {
         config: mockOptions.config,
-        debug: () => {},
-        error: () => {},
-        exit: () => {},
-        log: () => {},
-        warn: () => {},
+        debug() {},
+        error() {},
+        exit() {},
+        log() {},
+        warn() {},
       }
       
       // 使用 as any 绕过类型检查
